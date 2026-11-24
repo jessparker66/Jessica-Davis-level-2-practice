@@ -7,13 +7,13 @@
 //   2. Copy it under YOUR TURN, or change it where the comment says.
 
 // First: put YOUR truck's city here. Get the numbers from your "Find my city" request.
-const latitude = 30.27;
-const longitude = -97.74;
+const latitude = -35.74;
+const longitude = -78.64;
 
 // The same address you sent in your API tool, built from the pieces.
 const url =
   "https://api.open-meteo.com/v1/forecast?latitude=" + latitude +
-  "&longitude=" + longitude + "&current=temperature_2m,wind_speed_10m";
+  "&longitude=" + longitude + "&current=temperature_2m,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=kmh";
 
 
 // ---------- Step 1: Send the request ----------

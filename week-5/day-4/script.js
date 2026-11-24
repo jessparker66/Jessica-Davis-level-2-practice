@@ -43,7 +43,29 @@ async function loadRecipe() {
 }
 
 button.addEventListener("click", loadRecipe);
+async function loadRecipe() {
+    recipeArea.textContent = "";
 
+    try {
+        statusText.textContent = "Loading...";
+
+        const response = await fetch("https://dummyjson.com/recipes/" + input.value);
+
+        if (!response.ok) {
+            statusText.textContent = "No recipe with that number. Try 1 to 50.";
+            return;
+        }
+
+        const recipe = await response.json();
+        statusText.textContent = "";
+        console.log(recipe);
+
+        // ...your card code: title, cuisine, time...
+
+    } catch (error) {
+        statusText.textContent = "Can't reach the server. Check your internet and try again.";
+    }
+}
 
 // ---------- Step 2: a loading message ----------
 // The request takes a moment. Tell the user something is happening.
