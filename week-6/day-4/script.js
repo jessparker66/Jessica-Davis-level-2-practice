@@ -32,12 +32,30 @@ const characterList = document.getElementById("character-list");
 //        ERROR:    wrap it all in try/catch. In the catch: console.log(error); and a friendly message.
 // Check: 2 summary cards (20, 15) and 20 character cards with pictures.
 
-const url = "";
-
+const url = "https://rickandmortyapi.com/api/character";
 
 async function loadCharacters() {
   // Step 1 goes here
+  try {
+    statusText.textContent = "Loading characters...";
 
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      statusText.textContent = `Something went wrong (status ${response.status}). Try again.`;
+      return;
+    }
+
+    const data = await response.json();
+    console.log(data);
+    statusText.textContent = "";
+
+    showSummaries(data.results);
+    showCards(data.results);
+  } catch (error) {
+    console.log(error);
+    statusText.textContent = "Can't reach the Rick and Morty server. Check your internet.";
+  }
 }
 
 loadCharacters();
@@ -56,6 +74,12 @@ function showSummaries(characters) {
   console.log("Humans:", humans);
   addSummary("Humans", humans.length);
 
+  const dead = characters.filter(function (character) {
+  return character.status === "Dead";
+});
+console.log("Dead:", dead);
+addSummary("Dead", dead.length);
+
   // YOUR TURN: keep only the characters whose status is "Dead".
   // Copy the example below it, then change: humans → dead, species → status, "Human" → "Dead"
   // Show how many with addSummary("Dead", dead.length).
@@ -70,6 +94,11 @@ function showSummaries(characters) {
   });
   console.log("Names:", names);
 
+  const episodeCounts = characters.map(function (character) {
+  return character.episode.length;
+});
+console.log("Episodes:", episodeCounts);
+
   // YOUR TURN: how many episodes is each character in? (Step 4 adds these up.)
   // Copy the example below it, then change:
   //   names → episodeCounts,  character.name → character.episode.length,  "Names:" → "Episodes:"
@@ -80,15 +109,15 @@ function showSummaries(characters) {
   // EXAMPLE: add up your episodeCounts from Step 3 (51 + 51 + 42 + ...).
   // total starts at 0 (the 0 at the end). Each time, return the new total.
   // It needs your Step 3, so it starts OFF. Turn it on: select the 4 lines below, press Ctrl+/ (Cmd+/ on a Mac).
-  // const totalEpisodes = episodeCounts.reduce(function (total, number) {
-  //   return total + number;
-  // }, 0);
-  // addSummary("Episodes, all added up", totalEpisodes);
+  const totalEpisodes = episodeCounts.reduce(function (total, number) {
+    return total + number;
+  }, 0);
+  addSummary("Episodes, all added up", totalEpisodes);
 
   // YOUR TURN: the AVERAGE episodes per character (total ÷ 20, rounded). Write this one line:
   //   addSummary("Average episodes", Math.round(totalEpisodes / episodeCounts.length));
   // Check: a card that says 12.
-
+  addSummary("Average episodes", Math.round(totalEpisodes / episodeCounts.length));
 }
 
 
