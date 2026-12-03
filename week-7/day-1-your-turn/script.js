@@ -34,6 +34,10 @@ async function search() {
 
     const items = data;
 
+    if (items.length === 0) {
+    statusText.textContent = "Nothing found.";
+    }
+
     results.textContent = "";
 
     items.forEach(function (item) {
@@ -62,6 +66,10 @@ searchButton.addEventListener("click", search);
 //   - Call showList().
 
 function addToList(name) {
+    if (myList.includes(name)) {
+    return;
+    }
+
     myList.push(name);
     localStorage.setItem("myList", JSON.stringify(myList));
     showList();
@@ -93,3 +101,9 @@ if (saved) {
     myList = JSON.parse(saved);
 }
 showList();
+
+clearButton.addEventListener("click", function () {
+  myList = [];
+  localStorage.removeItem("myList");
+  showList();
+});
