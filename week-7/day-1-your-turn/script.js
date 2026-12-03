@@ -26,7 +26,34 @@ let myList = [];
 //       - put addButton inside row, then row inside results
 //   - After the function: searchButton calls search on click.
 
+async function search() {
+    const url = `https://api.tvmaze.com/search/people?q=${searchBox.value}`;
 
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const items = data;
+
+    results.textContent = "";
+
+    items.forEach(function (item) {
+    const name = item.person.name;
+
+    const row = document.createElement("li");
+    row.textContent = name;
+
+    const addButton = document.createElement("button");
+    addButton.textContent = "★ Add";
+    addButton.addEventListener("click", function () {
+        addToList(name);
+    });
+
+    row.appendChild(addButton);
+    results.appendChild(row);
+    });
+}
+
+searchButton.addEventListener("click", search);
 
 // Step 2: add a name to myList, and save it
 //   - Make a function called addToList that takes name.
@@ -34,7 +61,11 @@ let myList = [];
 //   - Save myList in localStorage as "myList" (use JSON.stringify).
 //   - Call showList().
 
-
+function addToList(name) {
+    myList.push(name);
+    localStorage.setItem("myList", JSON.stringify(myList));
+    showList();
+}
 
 // Step 3: show my list
 //   - Make a function called showList.
@@ -42,9 +73,23 @@ let myList = [];
 //   - forEach over myList: make an li called row with the text name.
 //     Add row to myListBox.
 
+function showList() {
+    myListBox.textContent = "";
 
+    myList.forEach(function (name) {
+    const row = document.createElement("li");
+    row.textContent = name;
+    myListBox.appendChild(row);
+    });
+}
 
 // Step 4: load my list when the page opens (not inside a function)
 //   - Get "myList" from localStorage into a variable called saved.
 //   - If saved has something, JSON.parse it into myList.
 //   - Call showList().
+
+const saved = localStorage.getItem("myList");
+if (saved) {
+    myList = JSON.parse(saved);
+}
+showList();

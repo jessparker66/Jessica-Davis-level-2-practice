@@ -8,17 +8,17 @@ Write `{{gemini_key}}` (the variable's name) instead.
 | --- | --- | --- | --- |
 | Method (GET / POST) | | | |
 | Endpoint (the address, filled in for you) | `https://api.open-meteo.com/v1/forecast` | `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent` | `https://dummyjson.com/recipes/add` |
-| Where the details go (query params or body?) | | | |
+| Where the details go (query params or body?) | | | | In the request body.
 | Headers I needed | | | |
-| Does it need a key? | | | |
-| Status I got | | | |
+| Does it need a key? | | | | Yes, to validate whether you own a account.
+| Status I got | | | | 200 ok
 | The part of the response I care about (the path, like `current.temperature_2m`) | | | |
 
 ## What was different?
 
 Write 2–3 sentences in your own words.
 The AI request and Add a dish are both POST. What job does each one do?
-
+Each are post, but they trigger different jobs. One gives temporary data using AI model. The other permanently saves a record to your database.
 
 ## Did my dish really save?
 
