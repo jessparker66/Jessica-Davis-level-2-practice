@@ -76,6 +76,10 @@ function makeCard(item) {
     const card = document.createElement("div");
     card.className = "bg-white rounded-xl shadow p-4";
 
+    if (myList.includes(name)) {
+    card.classList.add("ring-2", "ring-amber-400");
+    }
+
     if (item.person.image) {
     const picture = document.createElement("img");
     picture.src = item.person.image.medium;
@@ -93,6 +97,11 @@ function makeCard(item) {
     addButton.className = "mt-3 text-sm border rounded-full px-3 py-1 hover:bg-amber-100";
     addButton.addEventListener("click", function () {
     addToList(name); 
+
+    addButton.addEventListener("click", function () {
+        addToList(name);
+        card.classList.add("ring-2", "ring-amber-400");
+    });
 });
 
     card.appendChild(title);
@@ -147,3 +156,54 @@ clearButton.addEventListener("click", function () {
     localStorage.removeItem("myList");
     showList();
 });
+
+const noteName = document.getElementById("note-name");
+const noteStars = document.getElementById("note-stars");
+const noteText = document.getElementById("note-text");
+const noteSaveButton = document.getElementById("note-save");
+const notesBox = document.getElementById("notes");
+
+let notes = [];
+
+function saveNote() {
+    const note = {
+    name: noteName.value,
+    stars: Number(noteStars.value),
+    text: noteText.value
+    };
+
+    notes.unshift(note);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    showNotes();
+}
+
+noteSaveButton.addEventListener("click", saveNote);
+
+function showNotes() {
+  notesBox.textContent = "";
+
+  notes.forEach(function (note) {
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-xl shadow p-4";
+
+    const title = document.createElement("h3");
+    title.textContent = note.name;
+
+    const stars = document.createElement("p");
+    stars.textContent = "★".repeat(note.stars);
+
+    const text = document.createElement("p");
+    text.textContent = note.text;
+
+    card.appendChild(title);
+    card.appendChild(stars);
+    card.appendChild(text);
+    notesBox.appendChild(card);
+});
+}
+
+const savedNotes = localStorage.getItem("notes");
+if (savedNotes) {
+    notes = JSON.parse(savedNotes);
+}
+showNotes();
